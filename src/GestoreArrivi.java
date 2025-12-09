@@ -1,5 +1,5 @@
 /**
- * Thread produttore dei clienti.
+ * Thread che genera nuovi clienti.
  */
 public class GestoreArrivi implements Runnable {
 
@@ -19,7 +19,7 @@ public class GestoreArrivi implements Runnable {
                 Integer clienteArrivato = listaClienti.addCliente();
 
                 if (clienteArrivato == null) {
-                    System.out.println("Totem: impossibile aggiungere altri clienti (coda piena).");
+                    System.out.println("Totem: numero massimo clienti raggiunto.");
                     break;
                 }
 
@@ -28,7 +28,8 @@ public class GestoreArrivi implements Runnable {
         } catch (InterruptedException e) {
             System.out.println("Thread interrotto durante lo sleep");
         } finally {
-            System.out.println("Posta Chiusa");
+            System.out.println("Totem Arrivi Chiuso");
         }
     }
 }
+
